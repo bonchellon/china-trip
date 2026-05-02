@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>中国之旅 — Путеводитель по Китаю</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-logo">
+          <span class="logo-icon">🐉</span>
+          <div>
+            <div class="logo-title">中国之旅</div>
+            <div class="logo-sub">Путеводитель по Китаю</div>
+          </div>
+        </div>
+        <div class="header-live">
+          <div class="live-time" id="headerTime">00:00</div>
+          <div class="live-date" id="headerDate">—</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+      <!-- ===== HOME ===== -->
+      <section class="page active" id="pageHome">
+        <div class="hero-banner">
+          <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800&q=80" alt="Великая Китайская стена" class="hero-img" />
+          <div class="hero-overlay">
+            <h1 class="hero-title">Добро пожаловать<br>в Китай! 🇨🇳</h1>
+            <p class="hero-sub">Ваш персональный гид из России</p>
+          </div>
+        </div>
+
+        <div class="section-pad">
+          <h2 class="section-title">Быстрые факты</h2>
+          <div class="facts-grid">
+            <div class="fact-card">
+              <div class="fact-icon">✈️</div>
+              <div class="fact-label">Перелёт</div>
+              <div class="fact-value">~8–10 ч</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-icon">🕐</div>
+              <div class="fact-label">Разница МСК</div>
+              <div class="fact-value">+5 часов</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-icon">📏</div>
+              <div class="fact-label">До Пекина</div>
+              <div class="fact-value">~5 770 км</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-icon">💰</div>
+              <div class="fact-label">Валюта</div>
+              <div class="fact-value">Юань (¥)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-pad">
+          <h2 class="section-title">Популярные города</h2>
+          <div class="cities-list">
+            <div class="city-card" onclick="showCity('beijing')">
+              <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&q=80" alt="Пекин" />
+              <div class="city-info">
+                <div class="city-name">Пекин 北京</div>
+                <div class="city-desc">Столица • 5 топ-мест</div>
+              </div>
+              <div class="city-arrow">›</div>
+            </div>
+            <div class="city-card" onclick="showCity('shanghai')">
+              <img src="https://images.unsplash.com/photo-1470004914212-05527e49370b?w=400&q=80" alt="Шанхай" />
+              <div class="city-info">
+                <div class="city-name">Шанхай 上海</div>
+                <div class="city-desc">Мегаполис • 4 топ-места</div>
+              </div>
+              <div class="city-arrow">›</div>
+            </div>
+            <div class="city-card" onclick="showCity('xian')">
+              <img src="https://images.unsplash.com/photo-1516815231560-8f41ec531527?w=400&q=80" alt="Сиань" />
+              <div class="city-info">
+                <div class="city-name">Сиань 西安</div>
+                <div class="city-desc">Древняя столица • 4 топ-места</div>
+              </div>
+              <div class="city-arrow">›</div>
+            </div>
+            <div class="city-card" onclick="showCity('chengdu')">
+              <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400&q=80" alt="Чэнду" />
+              <div class="city-info">
+                <div class="city-name">Чэнду 成都</div>
+                <div class="city-desc">Панды • 3 топ-места</div>
+              </div>
+              <div class="city-arrow">›</div>
+            </div>
+            <div class="city-card" onclick="showCity('guilin')">
+              <img src="https://images.unsplash.com/photo-1537531383878-a1a5455c8e43?w=400&q=80" alt="Гуйлинь" />
+              <div class="city-info">
+                <div class="city-name">Гуйлинь 桂林</div>
+                <div class="city-desc">Горы и реки • 3 топ-места</div>
+              </div>
+              <div class="city-arrow">›</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-pad">
+          <h2 class="section-title">Важные предупреждения</h2>
+          <div class="alerts-list">
+            <div class="alert-item alert-red">
+              <span class="alert-icon">🔒</span>
+              <div><strong>Интернет:</strong> Google, YouTube, Instagram, VK заблокированы. Установите VPN <strong>до</strong> поездки!</div>
+            </div>
+            <div class="alert-item alert-orange">
+              <span class="alert-icon">💳</span>
+              <div><strong>Оплата:</strong> Карты Visa/MC работают ограниченно. Привязайте WeChat Pay или Alipay заранее.</div>
+            </div>
+            <div class="alert-item alert-blue">
+              <span class="alert-icon">🛂</span>
+              <div><strong>Виза:</strong> С 2024 года граждане РФ могут ехать без визы до 30 дней (безвизовый режим).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ATTRACTIONS ===== -->
+      <section class="page" id="pageAttractions">
+        <div class="section-pad">
+          <h2 class="section-title">Достопримечательности</h2>
+          <div class="city-filter">
+            <button class="filter-btn active" onclick="filterAttractions('all', this)">Все</button>
+            <button class="filter-btn" onclick="filterAttractions('beijing', this)">Пекин</button>
+            <button class="filter-btn" onclick="filterAttractions('shanghai', this)">Шанхай</button>
+            <button class="filter-btn" onclick="filterAttractions('xian', this)">Сиань</button>
+            <button class="filter-btn" onclick="filterAttractions('chengdu', this)">Чэнду</button>
+            <button class="filter-btn" onclick="filterAttractions('guilin', this)">Гуйлинь</button>
+          </div>
+          <div class="attractions-grid" id="attractionsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ===== MAP ===== -->
+      <section class="page" id="pageMap">
+        <div class="map-header">
+          <h2 class="section-title" style="padding:16px 16px 0">Карта Китая</h2>
+          <p style="padding:0 16px 12px;color:#666;font-size:13px">Нажмите на маркер для информации о месте</p>
+        </div>
+        <div id="mapContainer"></div>
+        <div class="map-legend">
+          <div class="legend-item"><span class="legend-dot dot-red"></span>Пекин</div>
+          <div class="legend-item"><span class="legend-dot dot-blue"></span>Шанхай</div>
+          <div class="legend-item"><span class="legend-dot dot-orange"></span>Сиань</div>
+          <div class="legend-item"><span class="legend-dot dot-green"></span>Чэнду</div>
+          <div class="legend-item"><span class="legend-dot dot-purple"></span>Гуйлинь</div>
+        </div>
+      </section>
+
+      <!-- ===== CURRENCY ===== -->
+      <section class="page" id="pageCurrency">
+        <div class="section-pad">
+          <h2 class="section-title">Курс валют</h2>
+
+          <div class="rate-card">
+            <div class="rate-header">
+              <span>🇷🇺 Рубль → 🇨🇳 Юань</span>
+              <button class="refresh-btn" onclick="fetchRate()">⟳</button>
+            </div>
+            <div class="rate-display" id="rateDisplay">
+              <div class="rate-loading">Загрузка курса...</div>
+            </div>
+            <div class="rate-updated" id="rateUpdated"></div>
+          </div>
+
+          <div class="calc-card">
+            <h3 class="calc-title">Калькулятор</h3>
+            <div class="calc-row">
+              <div class="calc-input-wrap">
+                <span class="calc-flag">🇷🇺</span>
+                <input type="number" id="rubInput" placeholder="Рублей (₽)" class="calc-input" oninput="calcFromRub()" />
+              </div>
+              <div class="calc-equals">⇄</div>
+              <div class="calc-input-wrap">
+                <span class="calc-flag">🇨🇳</span>
+                <input type="number" id="yuanInput" placeholder="Юаней (¥)" class="calc-input" oninput="calcFromYuan()" />
+              </div>
+            </div>
+            <div class="quick-amounts">
+              <span class="qa-label">Быстрый выбор (₽):</span>
+              <div class="qa-buttons">
+                <button onclick="setRub(1000)">1 000</button>
+                <button onclick="setRub(5000)">5 000</button>
+                <button onclick="setRub(10000)">10 000</button>
+                <button onclick="setRub(50000)">50 000</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tips-card">
+            <h3>💡 Советы по деньгам</h3>
+            <ul>
+              <li>Меняйте валюту в банках или аэропорту — курс лучше, чем у уличных менял</li>
+              <li>WeChat Pay и Alipay принимаются везде — настройте перед поездкой</li>
+              <li>Наличные юани всегда держите при себе на рынках и в маленьких кафе</li>
+              <li>Банкоматы Bank of China и ICBC принимают иностранные карты</li>
+              <li>Мирпэй работает в Китае — проверьте лимиты у своего банка</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WEATHER ===== -->
+      <section class="page" id="pageWeather">
+        <div class="section-pad">
+          <h2 class="section-title">Погода в городах</h2>
+          <div class="weather-cities" id="weatherCities">
+            <div class="weather-loading">Загрузка погоды...</div>
+          </div>
+
+          <div class="season-guide">
+            <h3 class="section-title" style="font-size:16px">🌡️ Лучшее время для поездки</h3>
+            <div class="season-cards">
+              <div class="season-card spring">
+                <div class="season-name">🌸 Весна</div>
+                <div class="season-months">Март — Май</div>
+                <div class="season-desc">Идеально! Тепло, мало туристов, цветёт сакура</div>
+                <div class="season-temp">+15°C — +25°C</div>
+              </div>
+              <div class="season-card summer">
+                <div class="season-name">☀️ Лето</div>
+                <div class="season-months">Июнь — Август</div>
+                <div class="season-desc">Жарко и влажно на юге, дожди. Пик туристов</div>
+                <div class="season-temp">+28°C — +38°C</div>
+              </div>
+              <div class="season-card autumn">
+                <div class="season-name">🍂 Осень</div>
+                <div class="season-months">Сентябрь — Ноябрь</div>
+                <div class="season-desc">Лучшее время! Прохладно, ясно, красивые пейзажи</div>
+                <div class="season-temp">+15°C — +25°C</div>
+              </div>
+              <div class="season-card winter">
+                <div class="season-name">❄️ Зима</div>
+                <div class="season-months">Декабрь — Февраль</div>
+                <div class="season-desc">Холодно на севере, мягко на юге. Мало туристов</div>
+                <div class="season-temp">-10°C — +15°C</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TIPS ===== -->
+      <section class="page" id="pageTips">
+        <div class="section-pad">
+          <h2 class="section-title">Советы путешественнику</h2>
+
+          <!-- Clothing -->
+          <div class="tips-block">
+            <h3 class="tips-block-title">👔 Одежда по сезонам</h3>
+            <div class="clothing-grid">
+              <div class="cloth-card">
+                <div class="cloth-season">🌸 Весна / Осень</div>
+                <ul>
+                  <li>Многослойность — утром прохладно</li>
+                  <li>Лёгкая куртка или ветровка</li>
+                  <li>Джинсы или брюки</li>
+                  <li>Удобные кроссовки (много ходьбы!)</li>
+                  <li>Небольшой зонт или дождевик</li>
+                </ul>
+              </div>
+              <div class="cloth-card">
+                <div class="cloth-season">☀️ Лето</div>
+                <ul>
+                  <li>Лёгкая дышащая одежда (лён, хлопок)</li>
+                  <li>Шорты и футболки</li>
+                  <li>Солнцезащитные очки и панама</li>
+                  <li>SPF 50+ крем от солнца</li>
+                  <li>Зонт от дождя обязателен!</li>
+                </ul>
+              </div>
+              <div class="cloth-card">
+                <div class="cloth-season">❄️ Зима (север)</div>
+                <ul>
+                  <li>Тёплый пуховик или пальто</li>
+                  <li>Шапка, перчатки, шарф</li>
+                  <li>Термобельё</li>
+                  <li>Тёплые непромокаемые ботинки</li>
+                  <li>Крем для лица от мороза</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checklist -->
+          <div class="tips-block">
+            <h3 class="tips-block-title">🎒 Что взять с собой</h3>
+            <div class="checklist" id="checklist"></div>
+          </div>
+
+          <!-- Apps -->
+          <div class="tips-block">
+            <h3 class="tips-block-title">📱 Обязательные приложения</h3>
+            <div class="apps-list">
+              <div class="app-item">
+                <div class="app-icon" style="background:#07C160">微</div>
+                <div class="app-info">
+                  <div class="app-name">WeChat</div>
+                  <div class="app-desc">Мессенджер + оплата. Без него в Китае никуда!</div>
+                </div>
+              </div>
+              <div class="app-item">
+                <div class="app-icon" style="background:#1677FF">支</div>
+                <div class="app-info">
+                  <div class="app-name">Alipay</div>
+                  <div class="app-desc">Оплата везде — рынки, метро, магазины</div>
+                </div>
+              </div>
+              <div class="app-item">
+                <div class="app-icon" style="background:#E44D26">地</div>
+                <div class="app-info">
+                  <div class="app-name">Baidu Maps / Maps.me</div>
+                  <div class="app-desc">Навигация (Google Maps не работает без VPN)</div>
+                </div>
+              </div>
+              <div class="app-item">
+                <div class="app-icon" style="background:#FF6633">滴</div>
+                <div class="app-info">
+                  <div class="app-name">DiDi (滴滴)</div>
+                  <div class="app-desc">Такси — дешевле и безопаснее, чем на улице</div>
+                </div>
+              </div>
+              <div class="app-item">
+                <div class="app-icon" style="background:#6B2FA0">VPN</div>
+                <div class="app-info">
+                  <div class="app-name">VPN-сервис</div>
+                  <div class="app-desc">ExpressVPN / NordVPN — установите ДО поездки!</div>
+                </div>
+              </div>
+              <div class="app-item">
+                <div class="app-icon" style="background:#FC0">译</div>
+                <div class="app-info">
+                  <div class="app-name">Яндекс.Переводчик</div>
+                  <div class="app-desc">Перевод с фото и голосом, работает офлайн</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phrases -->
+          <div class="tips-block">
+            <h3 class="tips-block-title">🗣️ Полезные фразы</h3>
+            <div class="phrases-list">
+              <div class="phrase-item">
+                <div class="phrase-ru">Здравствуйте</div>
+                <div class="phrase-cn">你好 (Nǐ hǎo)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Спасибо</div>
+                <div class="phrase-cn">谢谢 (Xièxiè)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Извините</div>
+                <div class="phrase-cn">对不起 (Duìbuqǐ)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Сколько стоит?</div>
+                <div class="phrase-cn">多少钱？(Duōshǎo qián?)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Где туалет?</div>
+                <div class="phrase-cn">厕所在哪里？(Cèsuǒ zài nǎlǐ?)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Я не понимаю</div>
+                <div class="phrase-cn">我不懂 (Wǒ bù dǒng)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Помогите!</div>
+                <div class="phrase-cn">救命！(Jiùmìng!)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Отель / Гостиница</div>
+                <div class="phrase-cn">酒店 (Jiǔdiàn)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Вкусно!</div>
+                <div class="phrase-cn">好吃！(Hǎo chī!)</div>
+              </div>
+              <div class="phrase-item">
+                <div class="phrase-ru">Чек, пожалуйста</div>
+                <div class="phrase-cn">买单！(Mǎidān!)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="showPage('Home', this)">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Главная</span>
+      </button>
+      <button class="nav-item" onclick="showPage('Attractions', this)">
+        <span class="nav-icon">🏛️</span>
+        <span class="nav-label">Места</span>
+      </button>
+      <button class="nav-item" onclick="showPage('Map', this)">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Карта</span>
+      </button>
+      <button class="nav-item" onclick="showPage('Currency', this)">
+        <span class="nav-icon">💱</span>
+        <span class="nav-label">Валюта</span>
+      </button>
+      <button class="nav-item" onclick="showPage('Weather', this)">
+        <span class="nav-icon">🌤️</span>
+        <span class="nav-label">Погода</span>
+      </button>
+      <button class="nav-item" onclick="showPage('Tips', this)">
+        <span class="nav-icon">💡</span>
+        <span class="nav-label">Советы</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Attraction Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-content" id="modalContent" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
